@@ -6,6 +6,26 @@ Custos AWS dispersos dificultam entender concentração, crescimento e alocaçã
 
 **React apresenta. FastAPI disponibiliza snapshots. Python calcula. Ollama interpreta opcionalmente.**
 
+## Demonstração pública e uso na própria conta
+
+A demonstração pública usa **dados fictícios**, sem conexão com a AWS, sem
+credenciais e sem inferência de IA real. O frontend pode ser publicado
+estaticamente na Cloudflare Pages Free, respeitando os limites do plano:
+
+```bash
+cd frontend
+npm ci
+npm run build:demo
+```
+
+No Pages, use raiz `frontend`, build `npm run build:demo`, saída `dist` e Node 24.
+Esse build possui uma entrada exclusiva de demonstração e não permite ativar a
+API por variáveis de ambiente. Quem quiser dados reais configura sua própria
+instalação e assume seus recursos e cobranças. A API do Cost Explorer é cobrada
+pela AWS; hospedar o frontend gratuitamente não torna essas consultas gratuitas.
+
+[Publicar a demo, configurar a própria conta e entender os custos](docs/public-demo.md).
+
 ## Estado real da entrega
 
 | Componente | Estado |
@@ -13,6 +33,7 @@ Custos AWS dispersos dificultam entender concentração, crescimento e alocaçã
 | Python, Boto3, regras FinOps e relatórios | Preservados, testados com dados sintéticos/mocks |
 | SQLite e API FastAPI /api/v1 | Implementados e testados localmente, com autenticação de operador único |
 | React/TypeScript | Integração HTTP real local validada; modo mock preservado e identificado |
+| Demonstração pública estática | Build dedicado para Cloudflare Pages, sem cliente HTTP ou sessão de API |
 | Streamlit | Preservado; histórico local por padrão e cache no modo AWS explícito |
 | Ollama | Cliente textual opcional existente; modelo real e inferência não verificados |
 | CloudFormation Lambda/EventBridge/S3 | Template validado estaticamente; **não implantado** |

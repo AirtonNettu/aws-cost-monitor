@@ -7,6 +7,7 @@ import {
   ChevronRight,
   Cloud,
   FlaskConical,
+  ExternalLink,
   History,
   LayoutDashboard,
   Menu,
@@ -98,7 +99,10 @@ export function Layout() {
         <div className="workspace-label">
           <span className="workspace-icon">N</span>
           <div>
-            Netto Labs<small>Ambiente de desenvolvimento</small>
+            Netto Labs
+            <small>
+              {client.mode === 'mock' ? 'Demonstração pública' : 'Instalação própria'}
+            </small>
           </div>
           <ChevronRight size={14} aria-hidden="true" />
         </div>
@@ -136,7 +140,7 @@ export function Layout() {
           <div className="sidebar-footer">
             <span className="avatar">NL</span>
             <div>
-              Netto Labs<small>AWS Cost Monitor · v0.1</small>
+              Netto Labs<small>AWS Cost Monitor · v0.2</small>
             </div>
           </div>
         </div>
@@ -244,7 +248,15 @@ export function Layout() {
               <Activity size={14} aria-hidden="true" />
               AWS Cost Monitor
             </span>
-            <span>Visibilidade para sua nuvem. Controle para sua equipe.</span>
+            <a
+              className="project-link"
+              href="https://github.com/AirtonNettu/aws-cost-monitor/blob/main/docs/public-demo.md"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <ExternalLink size={14} aria-hidden="true" />
+              Usar na minha conta AWS
+            </a>
           </footer>
         </main>
       </div>

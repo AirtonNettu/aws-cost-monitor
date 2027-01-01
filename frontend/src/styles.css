@@ -72,6 +72,13 @@ a {
   color: inherit;
   text-decoration: none;
 }
+.project-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
 button,
 input,
 select {

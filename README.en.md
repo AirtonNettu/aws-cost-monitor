@@ -6,6 +6,21 @@ This portfolio project turns scattered AWS cost data into deterministic analysis
 
 **React presents. FastAPI serves snapshots. Python computes. Ollama optionally interprets.**
 
+## Public demo and self-hosting
+
+The public demo uses **synthetic data**, without AWS credentials, API calls or
+live AI inference. Build it with `cd frontend`, `npm ci`, and `npm run build:demo`.
+For Cloudflare Pages, set the root to `frontend`, build command to
+`npm run build:demo`, output directory to `dist`, and `NODE_VERSION=24`.
+
+The dedicated demo entry ignores API selection environment variables and never
+asks visitors to connect an AWS account. Users who want real data must deploy
+their own installation and are responsible for its credentials, resources and
+charges. Cost Explorer API requests remain billable even when frontend hosting
+is free. The normal `npm run build` preserves the self-hosted API integration.
+
+See [the deployment, self-hosting and cost guide](docs/public-demo.md) (Portuguese).
+
 ## Verified state
 
 - Existing Python/Boto3/FinOps calculations, four local report formats and Streamlit preserved.
