@@ -38,7 +38,9 @@ export function ExportReport({ snapshot }: { snapshot: Snapshot }) {
     }
   }
   return (
-    <div className="export-control">
+    <div
+      className={'export-control' + (!available ? ' unavailable-export' : '')}
+    >
       {available && (
         <label className="sr-label">
           Formato
@@ -63,7 +65,7 @@ export function ExportReport({ snapshot }: { snapshot: Snapshot }) {
         {busy ? 'Exportando…' : 'Exportar relatório'}
       </button>
       {!available && (
-        <small id="export-note">Disponível após integração com o backend</small>
+        <small id="export-note">Disponível na instalação com dados reais</small>
       )}
       {error && <p role="alert">{error}</p>}
     </div>

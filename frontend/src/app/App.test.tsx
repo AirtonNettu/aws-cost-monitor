@@ -51,9 +51,9 @@ describe('dashboard flows', () => {
       await screen.findByRole('heading', { name: 'Analista IA' }),
     ).toBeInTheDocument()
     expect(await screen.findByText('Resumo executivo')).toBeInTheDocument()
-    await user.click(screen.getByRole('button', { name: 'Ativar tema claro' }))
-    expect(document.documentElement).toHaveAttribute('data-theme', 'light')
     await user.click(screen.getByRole('button', { name: 'Ativar tema escuro' }))
+    expect(document.documentElement).toHaveAttribute('data-theme', 'dark')
+    await user.click(screen.getByRole('button', { name: 'Ativar tema claro' }))
   })
   it('filters the displayed services without changing financial KPIs', async () => {
     const user = userEvent.setup()
@@ -163,7 +163,7 @@ it('sorts and searches service rows and filters alert severity', async () => {
   const user = userEvent.setup()
   mount('/costs')
   await screen.findByRole('heading', { name: 'Análise de custos' })
-  await user.click(screen.getByRole('button', { name: 'Custo total' }))
+  await user.click(await screen.findByRole('button', { name: 'Custo total' }))
   const table = screen.getByRole('table', { name: 'Custos por serviço' })
   expect(within(table).getAllByRole('row')[1]).toHaveTextContent(
     'Outros serviços',
@@ -175,9 +175,8 @@ it('sorts and searches service rows and filters alert severity', async () => {
   await user.type(screen.getByRole('searchbox'), 'does not exist')
   expect(screen.getByText('Nenhum serviço encontrado')).toBeInTheDocument()
   await user.click(screen.getByRole('link', { name: 'Alertas FinOps' }))
-  await user.selectOptions(
-    screen.getByRole('combobox', { name: 'Severidade' }),
-    'critical',
+  await user.click(
+    screen.getByRole('button', { name: 'Filtrar alertas: Críticos' }),
   )
   expect(screen.getByText('Nenhum alerta nesta severidade')).toBeInTheDocument()
 })
@@ -210,6 +209,38 @@ it('moves keyboard focus into the mobile navigation and closes it with Escape', 
   await user.keyboard('{Escape}')
   expect(screen.getByRole('button', { name: 'Abrir menu' })).toHaveFocus()
   expect(open).toHaveAttribute('aria-expanded', 'false')
+})
+
+it('filters priorities with the alert summary and restores the full list', async () => {
+  const user = userEvent.setup()
+  mount('/alerts')
+  const warning = await screen.findByRole('button', {
+    name: 'Filtrar alertas: Atenção',
+  })
+  expect(warning).toHaveTextContent('02')
+  await user.click(warning)
+  expect(warning).toHaveAttribute('aria-pressed', 'true')
+  expect(screen.getByText('Crescimento acima do limiar')).toBeInTheDocument()
+  expect(screen.queryByText('Ranking de serviços')).not.toBeInTheDocument()
+  await user.click(
+    screen.getByRole('button', { name: 'Filtrar alertas: Todos os alertas' }),
+  )
+  expect(screen.getByText('Ranking de serviços')).toBeInTheDocument()
+})
+
+it('keeps keyboard focus inside the mobile menu and restores scrolling on close', async () => {
+  const user = userEvent.setup()
+  mount('/alerts')
+  const open = screen.getByRole('button', { name: 'Abrir menu' })
+  await user.click(open)
+  expect(document.body.style.overflow).toBe('hidden')
+  screen.getByRole('link', { name: 'Conheça o projeto' }).focus()
+  await user.tab()
+  expect(screen.getByRole('link', { name: 'AWS Cost Monitor' })).toHaveFocus()
+  await user.click(screen.getByRole('button', { name: 'Fechar navegação' }))
+  expect(open).toHaveFocus()
+  expect(open).toHaveAttribute('aria-expanded', 'false')
+  expect(document.body.style.overflow).toBe('')
 })
 
 it('resets presentation filters when returning from costs to overview', async () => {

@@ -61,7 +61,10 @@ export function PageHeading({
   return (
     <div className="page-heading">
       <div>
-        <p className="eyebrow">WORKSPACE / FINOPS</p>
+        <p className="eyebrow">
+          <span className="eyebrow-dot" aria-hidden="true" /> INTELIGÊNCIA DE
+          CUSTOS / AWS
+        </p>
         <h1 tabIndex={-1} id="page-title">
           {title}
         </h1>
