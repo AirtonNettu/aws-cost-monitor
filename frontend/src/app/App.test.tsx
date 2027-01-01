@@ -20,6 +20,13 @@ describe('dashboard flows', () => {
   it('identifies simulated data and presents backend KPIs and estimated periods', async () => {
     mount()
     expect(await screen.findByText('Dados simulados')).toBeInTheDocument()
+    expect(screen.getByText('Demonstração pública')).toBeInTheDocument()
+    expect(
+      screen.getByRole('link', { name: 'Usar na minha conta AWS' }),
+    ).toHaveAttribute(
+      'href',
+      'https://github.com/AirtonNettu/aws-cost-monitor/blob/main/docs/public-demo.md',
+    )
     expect(
       await screen.findByRole('heading', { name: 'Visão geral' }),
     ).toBeInTheDocument()
