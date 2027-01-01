@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <!-- Cloud icon from Lucide. License: favicon.LICENSE.txt -->
+  <title>AWS Cost Monitor</title>
+  <rect width="64" height="64" rx="14" fill="#101714" />
+  <g transform="translate(8 8) scale(2)" fill="none" stroke="#69e5ab" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z" />
+  </g>
+</svg>
