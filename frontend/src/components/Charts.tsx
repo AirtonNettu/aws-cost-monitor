@@ -15,12 +15,12 @@ import { money } from '../lib/format'
 import { Empty } from './States'
 
 const colors = [
-  '#44d7a3',
-  '#8394fa',
-  '#efbc70',
-  '#59b6e7',
-  '#d59be8',
-  '#91a59b',
+  '#4567ff',
+  '#10a8a5',
+  '#ef9b42',
+  '#9975dd',
+  '#db6f9f',
+  '#8996ad',
 ]
 export default function Charts({
   snapshot,
@@ -68,12 +68,12 @@ export default function Charts({
                     >
                       <stop
                         offset="0%"
-                        stopColor="#44d7a3"
+                        stopColor="#4567ff"
                         stopOpacity={0.35}
                       />
                       <stop
                         offset="100%"
-                        stopColor="#44d7a3"
+                        stopColor="#4567ff"
                         stopOpacity={0.02}
                       />
                     </linearGradient>
@@ -92,7 +92,7 @@ export default function Charts({
                     tickLine={false}
                     axisLine={false}
                     stroke="var(--muted)"
-                    tick={{ fontSize: 11 }}
+                    tick={{ fontSize: 10, fontFamily: 'var(--mono)' }}
                   />
                   <YAxis
                     tickFormatter={(v) => `$${v}`}
@@ -100,7 +100,7 @@ export default function Charts({
                     tickLine={false}
                     axisLine={false}
                     stroke="var(--muted)"
-                    tick={{ fontSize: 11 }}
+                    tick={{ fontSize: 10, fontFamily: 'var(--mono)' }}
                   />
                   <Tooltip
                     contentStyle={{
@@ -115,7 +115,7 @@ export default function Charts({
                     type="monotone"
                     dataKey="amount"
                     name="Custo"
-                    stroke="#44d7a3"
+                    stroke="#4567ff"
                     strokeWidth={2.5}
                     fill="url(#cost-gradient)"
                     isAnimationActive={false}
@@ -193,7 +193,8 @@ export default function Charts({
                     contentStyle={{
                       background: 'var(--surface)',
                       borderColor: 'var(--border)',
-                      borderRadius: 10,
+                      borderRadius: 8,
+                      color: 'var(--text)',
                     }}
                     formatter={(v) => money(Number(v))}
                   />

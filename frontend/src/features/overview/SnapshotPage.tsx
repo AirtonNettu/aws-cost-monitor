@@ -8,6 +8,7 @@ import { Metrics, Comparison } from '../../components/Metrics'
 import { ErrorState, Loading, PageHeading } from '../../components/States'
 import { ServiceTable } from '../../components/ServiceTable'
 import { ExportReport } from '../../components/ExportReport'
+import { SnapshotFilters } from '../../components/SnapshotFilters'
 import { Alerts } from '../alerts/Alerts'
 import { AiPanel } from '../ai/AiPanel'
 const Charts = lazy(() => import('../../components/Charts'))
@@ -123,20 +124,24 @@ export function SnapshotContent({
 }
 export function SnapshotPage({ kind }: { kind: keyof typeof descriptions }) {
   const query = useSnapshot()
-  if (query.isPending) return <Loading />
-  if (query.isError)
-    return <ErrorState error={query.error} retry={() => void query.refetch()} />
   const [title, subtitle] = descriptions[kind]
   return (
     <>
       <PageHeading title={title} subtitle={subtitle}>
-        <ExportReport snapshot={query.data} />
+        {query.data && <ExportReport snapshot={query.data} />}
       </PageHeading>
-      <SnapshotContent
-        key={`${query.data.id}:${kind}`}
-        snapshot={query.data}
-        kind={kind}
-      />
+      <SnapshotFilters />
+      {query.isPending ? (
+        <Loading />
+      ) : query.isError ? (
+        <ErrorState error={query.error} retry={() => void query.refetch()} />
+      ) : (
+        <SnapshotContent
+          key={`${query.data.id}:${kind}`}
+          snapshot={query.data}
+          kind={kind}
+        />
+      )}
     </>
   )
 }
